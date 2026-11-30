@@ -1,5 +1,5 @@
 import express from "express";
-import { createLink, getLink, isExpired, recordVisit, SlugTakenError } from "./store";
+import { createLink, deleteLink, getLink, isExpired, recordVisit, SlugTakenError } from "./store";
 import { indexHtml } from "./ui";
 
 const SLUG_PATTERN = /^[a-z0-9-]{1,32}$/;
@@ -56,6 +56,14 @@ export function createApp() {
       return;
     }
     res.json(link);
+  });
+
+  app.delete("/links/:slug", (req, res) => {
+    if (!deleteLink(req.params.slug)) {
+      res.status(404).json({ error: "not found" });
+      return;
+    }
+    res.status(204).end();
   });
 
   app.get("/:slug", (req, res) => {

@@ -96,6 +96,22 @@ describe("GET /:slug", () => {
   });
 });
 
+describe("DELETE /links/:slug", () => {
+  it("deletes an existing link", async () => {
+    await request(app).post("/links").send({ url: "https://example.com", slug: "docs" });
+    const res = await request(app).delete("/links/docs");
+    expect(res.status).toBe(204);
+    expect(getLink("docs")).toBeUndefined();
+    const followUp = await request(app).get("/docs");
+    expect(followUp.status).toBe(404);
+  });
+
+  it("404s on an unknown slug", async () => {
+    const res = await request(app).delete("/links/nope");
+    expect(res.status).toBe(404);
+  });
+});
+
 describe("GET /links/:slug/stats", () => {
   it("404s on an unknown slug", async () => {
     const res = await request(app).get("/links/nope/stats");

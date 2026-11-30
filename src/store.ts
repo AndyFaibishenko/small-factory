@@ -59,6 +59,10 @@ export function getLink(slug: string): Link | undefined {
   return links.get(slug);
 }
 
+export function deleteLink(slug: string): boolean {
+  return links.delete(slug);
+}
+
 export function recordVisit(slug: string): void {
   const link = links.get(slug);
   if (link) {
